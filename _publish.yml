@@ -1,0 +1,4 @@
+- source: beautifulsoup.qmd
+  quarto-pub:
+    - id: 0161a7b7-66bd-4b7a-9180-6371eaa5906d
+      url: https://sothearith-min.quarto.pub/beautifulsoup

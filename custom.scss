@@ -1,0 +1,319 @@
+/*-- scss:defaults --*/
+
+// Primary color variables
+$primary-red: #c0392b;
+$primary-red-dark: #922b21;
+$primary-red-light: #e74c3c;
+
+// Typography
+$presentation-font-size: 32px;
+$presentation-heading-color: $primary-red;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+
+// Base font size
+.reveal {
+  font-size: 32px;
+}
+
+// Headings
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: $primary-red;
+  font-weight: 600;
+}
+
+// H2 with bottom border
+.reveal h2 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+  border-bottom: 3px solid $primary-red-light;
+  padding-bottom: 0.3em;
+}
+
+// Links
+.reveal a {
+  color: $primary-red;
+}
+
+.reveal a:hover {
+  color: $primary-red-light;
+}
+
+// Code styling
+.reveal code {
+  color: $primary-red-dark;
+  background-color: rgba(192, 57, 43, 0.1);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+// Code blocks
+.reveal pre {
+  font-size: 0.6em;
+  box-shadow: 0 2px 4px rgba(192, 57, 43, 0.2);
+  border-left: 4px solid $primary-red;
+}
+
+// Callouts
+.reveal .callout {
+  margin: 1em 0;
+  padding: 1em;
+  border-left: 4px solid;
+  background-color: #f8f9fa;
+}
+
+.reveal .callout-important {
+  border-color: $primary-red-light;
+  background-color: rgba(231, 76, 60, 0.05);
+}
+
+.reveal .callout-tip {
+  border-color: #27ae60;
+  background-color: rgba(39, 174, 96, 0.05);
+}
+
+.reveal .callout-note {
+  border-color: $primary-red;
+  background-color: rgba(192, 57, 43, 0.05);
+}
+
+// Tables
+.reveal table {
+  font-size: 0.8em;
+}
+
+.reveal table th {
+  background-color: $primary-red;
+  color: #fff;
+  font-weight: 600;
+}
+
+.reveal table td {
+  border-bottom: 1px solid #ddd;
+}
+
+.reveal table tr:hover {
+  background-color: rgba(192, 57, 43, 0.05);
+}
+
+// Slide number
+.reveal .slide-number {
+  color: $primary-red;
+  background-color: rgba(192, 57, 43, 0.1);
+}
+
+// Progress bar
+.reveal .progress {
+  background: rgba(0, 0, 0, 0.2);
+  color: $primary-red;
+}
+
+// Selection color
+.reveal ::selection {
+  background: $primary-red-light;
+  color: #fff;
+}
+
+// Center text utility
+.center {
+  text-align: center;
+}
+
+// Emphasis styling
+.reveal em {
+  color: $primary-red-dark;
+  font-style: italic;
+}
+
+.reveal strong {
+  color: $primary-red-dark;
+  font-weight: 700;
+}
+/*-- scss:defaults --*/
+
+// Primary color variables
+```scss
+/*-- scss:defaults --*/
+
+// Primary color variables
+$primary-red: #c0392b;
+$primary-red-dark: #922b21;
+$primary-red-light: #e74c3c;
+
+// Typography
+$presentation-font-size: 32px;
+$presentation-heading-color: $primary-red;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+
+// Base font size
+.reveal {
+  font-size: 32px;
+}
+
+// Headings
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: $primary-red;
+  font-weight: 600;
+}
+
+// H2 with bottom border
+.reveal h2 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+  border-bottom: 3px solid $primary-red-light;
+  padding-bottom: 0.3em;
+}
+
+// Links
+.reveal a {
+  color: $primary-red;
+}
+
+.reveal a:hover {
+  /*-- scss:defaults --*/
+
+  // Primary color variables
+  $primary-red: #c0392b;
+  $primary-red-dark: #922b21;
+  $primary-red-light: #e74c3c;
+
+  // Typography
+  $presentation-font-size: 32px;
+  $presentation-heading-color: $primary-red;
+  $presentation-heading-font-weight: 600;
+
+  /*-- scss:rules --*/
+
+  // Base font size
+  .reveal {
+    font-size: 32px;
+  }
+
+  // Headings
+  .reveal h1,
+  .reveal h2,
+  .reveal h3,
+  .reveal h4 {
+    color: $primary-red;
+    font-weight: 600;
+  }
+
+  // H2 with bottom border
+  .reveal h2 {
+    font-size: 2em;
+    margin-bottom: 0.5em;
+    border-bottom: 3px solid $primary-red-light;
+    padding-bottom: 0.3em;
+  }
+
+  // Links
+  .reveal a {
+    color: $primary-red;
+  }
+
+  .reveal a:hover {
+    color: $primary-red-light;
+  }
+
+  // Code styling
+  .reveal code {
+    color: $primary-red-dark;
+    background-color: rgba(192, 57, 43, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  // Code blocks
+  .reveal pre {
+    font-size: 0.6em;
+    box-shadow: 0 2px 4px rgba(192, 57, 43, 0.2);
+    border-left: 4px solid $primary-red;
+  }
+
+  // Callouts
+  .reveal .callout {
+    margin: 1em 0;
+    padding: 1em;
+    border-left: 4px solid;
+    background-color: #f8f9fa;
+  }
+
+  .reveal .callout-important {
+    border-color: $primary-red-light;
+    background-color: rgba(231, 76, 60, 0.05);
+  }
+
+  .reveal .callout-tip {
+    border-color: #27ae60;
+    background-color: rgba(39, 174, 96, 0.05);
+  }
+
+  .reveal .callout-note {
+    border-color: $primary-red;
+    background-color: rgba(192, 57, 43, 0.05);
+  }
+
+  // Tables
+  .reveal table {
+    font-size: 0.8em;
+  }
+
+  .reveal table th {
+    background-color: $primary-red;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .reveal table td {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .reveal table tr:hover {
+    background-color: rgba(192, 57, 43, 0.05);
+  }
+
+  // Slide number
+  .reveal .slide-number {
+    color: $primary-red;
+    background-color: rgba(192, 57, 43, 0.1);
+  }
+
+  // Progress bar
+  .reveal .progress {
+    background: rgba(0, 0, 0, 0.2);
+    color: $primary-red;
+  }
+
+  // Selection color
+  .reveal ::selection {
+    background: $primary-red-light;
+    color: #fff;
+  }
+
+  // Center text utility
+  .center {
+    text-align: center;
+  }
+
+  // Emphasis styling
+  .reveal em {
+    color: $primary-red-dark;
+    font-style: italic;
+  }
+
+  .reveal strong {
+    color: $primary-red-dark;
+    font-weight: 700;
+  }
+
+
+

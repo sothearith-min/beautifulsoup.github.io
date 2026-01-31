@@ -1,0 +1,806 @@
+---
+format:
+  revealjs:
+    theme: [default, custom-fixed.scss]
+    slide-number: true
+    transition: fade
+---
+
+<div style="text-align:center; margin-top: 60px; line-height: 1.4;">
+  
+  <h1 style="font-size: 3.1em; font-weight: 700; color: #c0392b; margin-bottom: 10px;">
+    Web Scraping
+  </h1>
+
+  <h2 style="font-size: 1.6em; font-weight: 500; color: #555;">
+     Collecting Web Data with *BeautifulSoup*
+  </h2>
+
+  <div style="border-bottom: 4px solid #e74c3c; width: 45%; margin: 18px auto;"></div>
+
+  <h3 style="margin-top: 25px; font-weight: 500;">
+    MIN Sothearith
+  </h3>
+
+  <h4 style="font-weight: 400; color: #666;">
+    Phnom Penh INternational University
+  </h4>
+
+</div>
+
+
+## What is a Website?
+
+A website is just a collection of files:
+
+- HTML files (structure)
+- CSS files (styling)
+- JavaScript files (interactivity)
+- Images and other media
+
+Your browser downloads and displays these files
+
+## How Your Browser Works
+
+1. You type a URL (like www.example.com)
+2. Browser requests the HTML file from the server
+3. Browser receives the HTML code
+4. Browser displays the page
+
+We'll learn to read that HTML code!
+
+## What is HTML?
+
+**HTML = HyperText Markup Language**
+
+- It's the skeleton of every webpage
+- Uses "tags" to structure content
+- Tags tell the browser what each part is
+
+Think of it like a document with labels
+
+## HTML Tags Basics
+
+Tags use angle brackets: `< >`
+
+```html
+<tagname>Content goes here</tagname>
+```
+
+- Opening tag: `<tagname>`
+- Content: text or other elements
+- Closing tag: `</tagname>`
+
+## Simple HTML Example
+
+```html
+<p>This is a paragraph</p>
+```
+
+- `<p>` = paragraph opening tag
+- `This is a paragraph` = content
+- `</p>` = paragraph closing tag
+
+The browser displays: This is a paragraph
+
+## Common HTML Tags
+
+```html
+<h1>Main Heading</h1>
+<h2>Subheading</h2>
+<p>Paragraph text</p>
+<a>Link</a>
+<img>Image</img>
+<div>Container</div>
+<span>Inline container</span>
+```
+
+## Heading Tags
+
+Six levels of headings:
+
+```html
+<h1>Biggest Heading</h1>
+<h2>Second Level</h2>
+<h3>Third Level</h3>
+<h4>Fourth Level</h4>
+<h5>Fifth Level</h5>
+<h6>Smallest Heading</h6>
+```
+
+Used to create hierarchy
+
+## Nested Tags
+
+Tags can contain other tags:
+
+```html
+<div>
+  <h2>Title</h2>
+  <p>Some text here</p>
+</div>
+```
+
+This creates a tree structure
+
+## HTML Attributes
+
+Tags can have attributes:
+
+```html
+<tagname attribute="value">Content</tagname>
+```
+
+Attributes provide extra information about elements
+
+## Common Attributes
+
+```html
+<div id="main">Content</div>
+<div class="card">Content</div>
+<a href="https://example.com">Link</a>
+<img src="photo.jpg">
+```
+
+- `id` = unique identifier
+- `class` = group identifier
+- `href` = link destination
+- `src` = image source
+
+## The `class` Attribute
+
+Used to group similar elements:
+
+```html
+<div class="product">Product 1</div>
+<div class="product">Product 2</div>
+<div class="product">Product 3</div>
+```
+
+Multiple elements can share the same class
+
+## The `id` Attribute
+
+Used for unique elements:
+
+```html
+<div id="header">Site Header</div>
+<div id="main-content">Main Content</div>
+<div id="footer">Footer</div>
+```
+
+Each id should be unique on the page
+
+## Multiple Classes
+
+Elements can have multiple classes:
+
+```html
+<div class="card product featured">
+  Premium Product
+</div>
+```
+
+Separate classes with spaces
+
+## Links in HTML
+
+```html
+<a href="https://example.com">Click Here</a>
+```
+
+- `<a>` = anchor tag (link)
+- `href` = where the link goes
+- Text between tags = clickable text
+
+## Lists in HTML
+
+Unordered list:
+
+```html
+<ul>
+  <li>First item</li>
+  <li>Second item</li>
+  <li>Third item</li>
+</ul>
+```
+
+Creates bullet points
+
+## Ordered Lists
+
+```html
+<ol>
+  <li>Step 1</li>
+  <li>Step 2</li>
+  <li>Step 3</li>
+</ol>
+```
+
+Creates numbered list
+
+## Tables in HTML
+
+```html
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+  <tr>
+    <td>Alice</td>
+    <td>25</td>
+  </tr>
+</table>
+```
+
+## Table Structure
+
+- `<table>` = the whole table
+- `<tr>` = table row
+- `<th>` = table header cell
+- `<td>` = table data cell
+
+Tables organize data in rows and columns
+
+## Basic HTML Page Structure
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page Title</title>
+  </head>
+  <body>
+    <h1>Main Content</h1>
+    <p>Page content goes here</p>
+  </body>
+</html>
+```
+
+## HTML Document Parts
+
+- `<!DOCTYPE html>` = document type
+- `<html>` = root element
+- `<head>` = metadata (not visible)
+- `<body>` = visible content
+
+## Real Website Example
+
+Let's look at: https://www.scrapethissite.com/pages/forms/
+
+This site has:
+
+- Hockey team data
+- Tables with statistics
+- Multiple pages
+
+## What is Web Scraping?
+
+**Web scraping** = automatically extracting data from websites
+
+Instead of copy-pasting manually, we write code to:
+
+- Download the webpage
+- Parse the HTML
+- Extract specific data
+- Save it in a usable format
+
+## Why Web Scraping?
+
+Use cases:
+
+- Price monitoring
+- Research data collection
+- Market analysis
+- Content aggregation
+- Building datasets
+
+Saves time and enables large-scale data collection
+
+## Legal Considerations
+
+Before scraping:
+
+- Check the website's Terms of Service
+- Look for a robots.txt file
+- Respect rate limits
+- Don't overload servers
+- Consider using official APIs first
+
+## Meet BeautifulSoup
+
+**BeautifulSoup** is a Python library for parsing HTML
+
+Why use it?
+
+- Easy to learn
+- Handles messy HTML
+- Powerful search methods
+- Great documentation
+
+## Installing BeautifulSoup
+
+Open your terminal and run:
+
+```bash
+pip install beautifulsoup4
+```
+
+Also install requests:
+
+```bash
+pip install requests
+```
+
+## What is `requests`?
+
+`requests` is a library for downloading web pages
+
+```python
+import requests
+
+response = requests.get('https://example.com')
+html_content = response.content
+```
+
+It handles the HTTP request for us
+
+## Your First Web Scraper
+
+```python
+from bs4 import BeautifulSoup
+import requests
+
+# Download the page
+url = "https://example.com"
+response = requests.get(url)
+
+# Parse HTML
+soup = BeautifulSoup(response.content, 'html.parser')
+```
+
+## Understanding the Code
+
+```python
+from bs4 import BeautifulSoup
+```
+Import the library
+
+```python
+import requests
+```
+Import requests for downloading
+
+## Understanding the Code (2)
+
+```python
+response = requests.get(url)
+```
+Download the webpage
+
+```python
+soup = BeautifulSoup(response.content, 'html.parser')
+```
+Parse HTML into a searchable structure
+
+## What is `soup`?
+
+`soup` is a BeautifulSoup object that represents the entire HTML document
+
+Think of it as a parsed tree structure you can search and navigate
+
+## Finding Elements by Tag
+
+Find the first matching tag:
+
+```python
+# Find first <h1> tag
+title = soup.find('h1')
+print(title)
+```
+
+Output: `<h1>Main Heading</h1>`
+
+## Getting Text Content
+
+```python
+title = soup.find('h1')
+print(title.text)
+```
+
+Output: `Main Heading`
+
+The `.text` property extracts just the text
+
+## Finding All Elements
+
+Find all matching tags:
+
+```python
+# Find all <p> tags
+paragraphs = soup.find_all('p')
+
+for p in paragraphs:
+    print(p.text)
+```
+
+Returns a list of all matches
+
+## Finding by Class
+
+```python
+# Find element with specific class
+product = soup.find('div', class_='product')
+```
+
+Note: use `class_` (with underscore) because `class` is a Python keyword
+
+## Finding by ID
+
+```python
+# Find element with specific id
+header = soup.find(id='main-header')
+```
+
+IDs are unique, so `find()` is usually enough
+
+## Finding by Multiple Criteria
+
+```python
+# Find div with class 'card' and id 'featured'
+card = soup.find('div', class_='card', id='featured')
+```
+
+You can combine multiple search criteria
+
+## Getting Attributes
+
+```python
+# Find a link
+link = soup.find('a')
+
+# Get the href attribute
+url = link['href']
+print(url)
+```
+
+Access attributes like dictionary keys
+
+## Checking for Attributes
+
+```python
+link = soup.find('a')
+
+if link.has_attr('href'):
+    print(link['href'])
+else:
+    print("No href attribute")
+```
+
+
+## Now: The Real Example
+
+Let's scrape the hockey data from:
+https://www.scrapethissite.com/pages/forms/
+
+We'll extract team names, years, and statistics
+
+## Step 1: Import Libraries
+
+```python
+from bs4 import BeautifulSoup
+import requests
+```
+
+Always start here
+
+## Step 2: Download the Page
+
+```python
+url = "https://www.scrapethissite.com/pages/forms/"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+```
+
+## Step 3: Inspect the Website
+
+Open the website in your browser:
+
+- Right-click on a team name
+- Select "Inspect" or "Inspect Element"
+- Look at the HTML structure
+
+This shows you what tags and classes to target
+
+## Understanding the Table
+
+The hockey data is in a `<table>` tag
+
+Each row (`<tr>`) contains:
+
+- Team name
+- Year
+- Wins, Losses
+- Other statistics
+
+## Finding the Table
+
+```python
+# Find the table
+table = soup.find('table')
+```
+
+Since there's only one table, `find()` works perfectly
+
+## Finding All Rows
+
+```python
+# Find all table rows
+rows = table.find_all('tr')
+
+print(f"Found {len(rows)} rows")
+```
+
+This includes the header row
+
+## Skipping the Header
+
+```python
+# Get all rows except the first (header)
+data_rows = rows[1:]
+
+for row in data_rows:
+    print(row)
+```
+
+`rows[1:]` starts from index 1
+
+## Finding Cells in a Row
+
+```python
+for row in data_rows:
+    # Find all <td> cells in this row
+    cells = row.find_all('td')
+```
+
+Each `<td>` contains one piece of data
+
+## Extracting Cell Data
+
+```python
+for row in data_rows:
+    cells = row.find_all('td')
+    
+    team_name = cells[0].text.strip()
+    year = cells[1].text.strip()
+    wins = cells[2].text.strip()
+    
+    print(f"{team_name} - {year}")
+```
+
+## The `.strip()` Method
+
+```python
+text = "  Boston Bruins  "
+clean_text = text.strip()
+print(clean_text)
+# Output: "Boston Bruins"
+```
+
+Removes leading/trailing whitespace
+
+## Complete Extraction
+
+```python
+teams_data = []
+
+for row in data_rows:
+    cells = row.find_all('td')
+    
+    team = {
+        'name': cells[0].text.strip(),
+        'year': cells[1].text.strip(),
+        'wins': cells[2].text.strip(),
+        'losses': cells[3].text.strip()
+    }
+    
+    teams_data.append(team)
+```
+
+## Viewing the Results
+
+```python
+for team in teams_data[:5]:  # First 5 teams
+    print(team)
+```
+
+Output:
+```
+{'name': 'Boston Bruins', 'year': '1990', 'wins': '44', 'losses': '24'}
+{'name': 'Buffalo Sabres', 'year': '1990', 'wins': '31', 'losses': '30'}
+...
+```
+
+## Handling Missing Data
+
+Some cells might be empty:
+
+```python
+for row in data_rows:
+    cells = row.find_all('td')
+    
+    # Check if cell exists
+    if len(cells) >= 4:
+        team_name = cells[0].text.strip()
+```
+
+## Error Handling
+
+Websites change! Always handle errors:
+
+```python
+try:
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+except requests.exceptions.RequestException as e:
+    print(f"Error: {e}")
+```
+
+## Checking Response Status
+
+```python
+response = requests.get(url)
+
+if response.status_code == 200:
+    print("Success!")
+else:
+    print(f"Error: {response.status_code}")
+```
+
+200 = success
+
+## Finding Specific Teams
+
+```python
+# Find all team name cells
+team_cells = soup.find_all('td', class_='name')
+
+for cell in team_cells:
+    print(cell.text.strip())
+```
+
+## Searching for Text
+
+```python
+# Find element containing specific text
+bruins = soup.find('td', string='Boston Bruins')
+print(bruins)
+```
+
+## Partial Text Matching
+
+```python
+# Find elements with text containing 'Boston'
+import re
+
+boston_teams = soup.find_all('td', 
+    string=re.compile('Boston'))
+```
+
+## Working with Links
+
+```python
+# Find pagination links
+links = soup.find_all('a')
+
+for link in links:
+    if link.has_attr('href'):
+        print(link['href'])
+```
+
+## Building Full URLs
+
+```python
+base_url = "https://www.scrapethissite.com"
+relative_url = "/pages/forms/?page_num=2"
+
+full_url = base_url + relative_url
+print(full_url)
+```
+
+## Scraping Multiple Pages
+
+```python
+for page_num in range(1, 5):
+    url = f"https://www.scrapethissite.com/pages/forms/?page_num={page_num}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Extract data...
+```
+
+## Adding Delays
+
+Be polite to servers:
+
+```python
+import time
+
+for page_num in range(1, 5):
+    # Scrape page...
+    
+    time.sleep(2)  # Wait 2 seconds
+```
+
+## Converting to Numbers
+
+```python
+wins = cells[2].text.strip()
+wins_int = int(wins)  # Convert to integer
+
+print(wins_int + 10) 
+```
+
+## Handling Conversion Errors
+
+```python
+try:
+    wins = int(cells[2].text.strip())
+except ValueError:
+    wins = 0  # Default value if conversion fails
+```
+
+## Save as CSV 
+```python
+import pandas as pd 
+df = pd.DataFrame(team_data)
+df.to_csv('team_data.csv')
+```
+
+## Pretty Printing
+
+```python
+from pprint import pprint
+
+pprint(teams_data[:3])
+```
+
+Makes output easier to read during development
+
+## Finding Images
+
+```python
+# Find all images
+images = soup.find_all('img')
+
+for img in images:
+    if img.has_attr('src'):
+        print(img['src'])
+```
+
+
+## User-Agent Headers
+
+Some sites check who's visiting:
+
+```python
+headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+}
+
+response = requests.get(url, headers=headers)
+```
+
+
+## Ethics of Web Scraping
+
+Remember:
+
+- Respect website owners
+- Don't steal copyrighted content
+- Don't overload servers
+- Consider the impact of your scraping
+- Use data responsibly
+
+## Thank You! 🎉
